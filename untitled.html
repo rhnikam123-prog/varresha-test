@@ -1,0 +1,1030 @@
+```html
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>७. आंतरराष्ट्रीय वाररेषा — २० गुणांची ऑनलाइन MCQ चाचणी</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Noto Sans Devanagari & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    // Tailwind कस्टम थीम व रंगसंगती (भूगोल / पृथ्वी व महासागराची छटा)
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            marathi: ['"Noto Sans Devanagari"', 'Inter', 'sans-serif'],
+            sans: ['"Noto Sans Devanagari"', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            oceanDeep: '#0F2942',
+            oceanMid: '#1E4976',
+            oceanLight: '#EBF5FF',
+            skyAccent: '#0284C7',
+            sandPaper: '#F8FAFC',
+            inkDark: '#0F172A',
+            inkMuted: '#475569',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Noto Sans Devanagari', 'Inter', sans-serif;
+      background-color: #F1F5F9;
+      color: #0F172A;
+      background-image:
+        radial-gradient(#BAE6FD 0.8px, transparent 0.8px),
+        radial-gradient(#CBD5E1 0.6px, #F1F5F9 0.6px);
+      background-size: 30px 30px;
+      background-position: 0 0, 15px 15px;
+    }
+
+    .option-btn {
+      transition: transform 0.14s ease, border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .option-btn:active {
+      transform: scale(0.99);
+    }
+
+    @keyframes slideFade {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-slide-fade {
+      animation: slideFade 0.28s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-sky-200 selection:text-sky-950">
+
+  <!-- शीर्ष पट्टी (Header) -->
+  <header class="bg-gradient-to-r from-oceanDeep via-oceanMid to-sky-700 text-white shadow-lg border-b-4 border-sky-400">
+    <div class="max-w-4xl mx-auto px-4 py-5 sm:px-6">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <div class="inline-flex items-center gap-2 bg-white/15 backdrop-blur-sm px-3 py-1 rounded-full text-xs sm:text-sm font-semibold text-sky-100 mb-2">
+            <span>🌍 भूगोल ऑनलाइन सराव चाचणी</span>
+            <span>•</span>
+            <span>एकूण गुण: २०</span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-snug">
+            ७. आंतरराष्ट्रीय वाररेषा
+          </h1>
+          <p class="text-sky-100 text-xs sm:text-sm mt-1">
+            पाठ्यपुस्तकावर आधारित २० बहुपर्यायी प्रश्न (प्रत्येकी १ गुण)
+          </p>
+        </div>
+
+        <!-- चाचणीची लिंक शेअर करण्याचे बटण -->
+        <button
+          type="button"
+          onclick="copyTestInviteText()"
+          class="self-start sm:self-center inline-flex items-center gap-2 bg-white/95 hover:bg-white text-oceanDeep font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow transition cursor-pointer shrink-0"
+        >
+          <span>🔗</span>
+          <span>चाचणी शेअर करा</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- मुख्य विभाग (Main Content) -->
+  <main class="flex-1 max-w-4xl w-full mx-auto px-4 py-6 sm:px-6 sm:py-8 space-y-6">
+
+    <!-- सूचना / संदेश पट्टी (alert() ऐवजी सुरक्षित Message Box) -->
+    <div id="toastBanner" class="hidden rounded-2xl px-4 py-3 text-sm font-semibold border shadow-sm animate-slide-fade" role="status"></div>
+
+    <!-- १. विद्यार्थी नोंदणी व सुरुवात स्क्रीन (Start / Registration Screen) -->
+    <section id="startScreen" class="bg-white rounded-3xl p-6 sm:p-8 border border-sky-200 shadow-md space-y-6 animate-slide-fade">
+      <div class="flex flex-col sm:flex-row sm:items-center gap-4 border-b border-slate-100 pb-5">
+        <div class="w-14 h-14 rounded-2xl bg-sky-100 text-sky-700 flex items-center justify-center text-3xl shrink-0">
+          🧭
+        </div>
+        <div>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-inkDark">
+            विद्यार्थी माहिती व चाचणी सूचना
+          </h2>
+          <p class="text-sm text-inkMuted mt-1">
+            चाचणी सुरू करण्यापूर्वी तुमचे पूर्ण नाव आणि इयत्ता / तुकडी नोंदवा.
+          </p>
+        </div>
+      </div>
+
+      <!-- चाचणीची वैशिष्ट्ये -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-center">
+        <div class="bg-oceanLight/70 border border-sky-200 rounded-2xl p-3.5">
+          <div class="text-xs font-semibold text-sky-800">एकूण प्रश्न</div>
+          <div class="text-lg sm:text-xl font-extrabold text-oceanDeep mt-0.5">२० प्रश्न</div>
+        </div>
+        <div class="bg-oceanLight/70 border border-sky-200 rounded-2xl p-3.5">
+          <div class="text-xs font-semibold text-sky-800">एकूण गुण</div>
+          <div class="text-lg sm:text-xl font-extrabold text-oceanDeep mt-0.5">२० गुण (प्रत्येकी १)</div>
+        </div>
+        <div class="bg-oceanLight/70 border border-sky-200 rounded-2xl p-3.5">
+          <div class="text-xs font-semibold text-sky-800">निकाल व शेअरिंग</div>
+          <div class="text-lg sm:text-xl font-extrabold text-oceanDeep mt-0.5">त्वरित गुणपत्रक</div>
+        </div>
+      </div>
+
+      <!-- विद्यार्थी नोंदणी फॉर्म -->
+      <form id="studentForm" onsubmit="startQuiz(event)" class="space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="studentNameInput" class="block text-sm font-bold text-inkDark mb-1.5">
+              विद्यार्थ्याचे नाव <span class="text-rose-600">*</span>
+            </label>
+            <input
+              id="studentNameInput"
+              type="text"
+              required
+              placeholder="उदा. आरव राजेश पाटील"
+              class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-sky-600 focus:outline-none text-sm sm:text-base bg-slate-50/60 focus:bg-white transition"
+            />
+          </div>
+
+          <div>
+            <label for="studentClassInput" class="block text-sm font-bold text-inkDark mb-1.5">
+              इयत्ता / तुकडी <span class="text-rose-600">*</span>
+            </label>
+            <input
+              id="studentClassInput"
+              type="text"
+              required
+              placeholder="उदा. इयत्ता ९ वी - अ"
+              class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-sky-600 focus:outline-none text-sm sm:text-base bg-slate-50/60 focus:bg-white transition"
+            />
+          </div>
+        </div>
+
+        <div class="bg-amber-50/90 border border-amber-200 rounded-2xl p-4 text-xs sm:text-sm text-amber-950 space-y-1.5">
+          <div class="font-bold flex items-center gap-1.5">
+            <span>📌</span>
+            <span>विद्यार्थ्यांसाठी महत्त्वाच्या सूचना:</span>
+          </div>
+          <ul class="list-disc list-inside space-y-1 text-amber-900">
+            <li>सर्व २० प्रश्न ‘७. आंतरराष्ट्रीय वाररेषा’ या पाठावर आधारित व अनिवार्य आहेत.</li>
+            <li>‘मागील प्रश्न’ व ‘पुढील प्रश्न’ बटणांचा वापर करून तुम्ही उत्तरे तपासू व बदलू शकता.</li>
+            <li>चाचणी सबमिट केल्यानंतर तुमचा निकाल दिसेल; तो कॉपी करून शिक्षकांना WhatsApp वर पाठवा.</li>
+          </ul>
+        </div>
+
+        <div class="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+          <button
+            type="button"
+            onclick="copyTestInviteText()"
+            class="px-5 py-3.5 rounded-xl font-bold text-sm bg-slate-100 hover:bg-slate-200 text-slate-800 transition cursor-pointer text-center"
+          >
+            📋 विद्यार्थ्यांसाठी निमंत्रण संदेश कॉपी करा
+          </button>
+
+          <button
+            type="submit"
+            class="px-7 py-3.5 rounded-xl font-extrabold text-base bg-gradient-to-r from-oceanMid to-sky-600 hover:from-oceanDeep hover:to-sky-700 text-white shadow-md transition cursor-pointer text-center"
+          >
+            🚀 चाचणी सुरू करा
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- २. चाचणी सोडवण्याचा विभाग (Active Quiz Screen) -->
+    <section id="quizScreen" class="hidden space-y-5">
+
+      <!-- विद्यार्थी माहिती, टाइमर व प्रगती पट्टी -->
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-sky-200 shadow-sm space-y-3.5">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="font-bold text-oceanDeep bg-sky-100 px-3 py-1 rounded-full" id="displayStudentBadge">
+              👤 विद्यार्थी
+            </span>
+            <span class="font-semibold text-inkMuted bg-slate-100 px-3 py-1 rounded-full" id="answeredStatusBadge">
+              सोडवलेले: ० / २०
+            </span>
+          </div>
+
+          <!-- नॉन-इंट्रुसिव्ह टाइमर -->
+          <div class="inline-flex items-center gap-1.5 bg-slate-100 text-slate-700 font-bold px-3 py-1 rounded-full">
+            <span>⏱️</span>
+            <span id="timerDisplay">००:००</span>
+          </div>
+        </div>
+
+        <!-- प्रगती पट्टी (Progress Bar) -->
+        <div>
+          <div class="flex items-center justify-between text-xs font-bold text-inkMuted mb-1.5">
+            <span id="progressLabel">प्रश्न १ / २०</span>
+            <span id="progressPercentLabel">५%</span>
+          </div>
+          <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+            <div
+              id="progressBarFill"
+              class="h-full bg-gradient-to-r from-sky-500 to-oceanMid rounded-full transition-all duration-300"
+              style="width: 5%;"
+            ></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- सध्याचा प्रश्न कार्ड -->
+      <div id="questionCardContainer"></div>
+
+      <!-- नेव्हिगेशन आणि प्रश्न क्रमांक ग्रिड -->
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-sky-200 shadow-sm space-y-4">
+        <div class="flex items-center justify-between gap-3">
+          <button
+            id="prevBtn"
+            type="button"
+            onclick="navigateQuestion(-1)"
+            class="px-4 sm:px-5 py-3 rounded-xl text-sm font-bold border border-slate-300 bg-slate-50 hover:bg-slate-100 text-slate-800 transition cursor-pointer"
+          >
+            ← मागील प्रश्न
+          </button>
+
+          <button
+            id="nextBtn"
+            type="button"
+            onclick="navigateQuestion(1)"
+            class="px-5 sm:px-6 py-3 rounded-xl text-sm font-bold bg-sky-600 hover:bg-sky-700 text-white shadow-sm transition cursor-pointer"
+          >
+            पुढील प्रश्न →
+          </button>
+
+          <button
+            id="submitQuizBtn"
+            type="button"
+            onclick="attemptSubmitQuiz()"
+            class="hidden px-5 sm:px-6 py-3 rounded-xl text-sm font-extrabold bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white shadow-md transition cursor-pointer"
+          >
+            ✅ चाचणी सबमिट करा
+          </button>
+        </div>
+
+        <!-- १ ते २० प्रश्न जलद निवड पॅलेट -->
+        <div class="pt-3 border-t border-slate-100">
+          <div class="flex items-center justify-between text-xs text-inkMuted mb-2">
+            <span class="font-semibold">प्रश्न क्रमांकावर थेट जा:</span>
+            <div class="flex items-center gap-3">
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-500 inline-block"></span> सोडवलेला</span>
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-slate-200 inline-block"></span> बाकी</span>
+            </div>
+          </div>
+          <div id="questionPalette" class="grid grid-cols-5 sm:grid-cols-10 gap-1.5"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ३. निकाल व शेअर करण्यायोग्य गुणपत्रक (Results & Shareable Score Card) -->
+    <section id="resultScreen" class="hidden space-y-6 animate-slide-fade">
+
+      <!-- मुख्य गुणपत्रक कार्ड -->
+      <div class="bg-white rounded-3xl p-6 sm:p-8 border-2 border-sky-300 shadow-lg text-center space-y-5">
+        <div id="resultBadgeEmoji" class="text-5xl sm:text-6xl">🏆</div>
+
+        <div>
+          <span class="inline-block bg-sky-100 text-oceanDeep text-xs sm:text-sm font-extrabold px-3.5 py-1 rounded-full mb-2">
+            ऑनलाइन चाचणी निकाल पत्रक
+          </span>
+          <h2 id="resultGradeTitle" class="text-2xl sm:text-3xl font-extrabold text-inkDark">
+            अभिनंदन! चाचणी पूर्ण झाली
+          </h2>
+          <p id="resultEncouragementText" class="text-inkMuted text-sm sm:text-base mt-2 max-w-xl mx-auto leading-relaxed"></p>
+        </div>
+
+        <!-- विद्यार्थी व गुण तपशील बॉक्स -->
+        <div class="bg-oceanLight/60 border border-sky-200 rounded-2xl p-4 sm:p-5 max-w-2xl mx-auto text-left space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm border-b border-sky-200/80 pb-3">
+            <div>
+              <span class="text-inkMuted font-semibold">विद्यार्थ्याचे नाव: </span>
+              <span id="resStudentName" class="font-extrabold text-oceanDeep">—</span>
+            </div>
+            <div>
+              <span class="text-inkMuted font-semibold">इयत्ता / तुकडी: </span>
+              <span id="resStudentClass" class="font-extrabold text-oceanDeep">—</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-3 text-center pt-1">
+            <div class="bg-white rounded-xl p-3 border border-sky-100 shadow-xs">
+              <div class="text-xs text-inkMuted font-semibold">एकूण गुण</div>
+              <div id="resScoreValue" class="text-xl sm:text-2xl font-extrabold text-oceanDeep mt-0.5">० / २०</div>
+            </div>
+            <div class="bg-white rounded-xl p-3 border border-sky-100 shadow-xs">
+              <div class="text-xs text-inkMuted font-semibold">टक्केवारी</div>
+              <div id="resPercentValue" class="text-xl sm:text-2xl font-extrabold text-sky-600 mt-0.5">०%</div>
+            </div>
+            <div class="bg-white rounded-xl p-3 border border-sky-100 shadow-xs">
+              <div class="text-xs text-inkMuted font-semibold">वेळ</div>
+              <div id="resTimeTaken" class="text-xl sm:text-2xl font-extrabold text-teal-700 mt-0.5">००:००</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- WhatsApp शेअरिंग व पुन्हा सोडवण्याची बटणे -->
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 pt-2">
+          <button
+            type="button"
+            onclick="copyWhatsAppResult()"
+            class="px-6 py-3.5 rounded-xl font-extrabold text-sm sm:text-base bg-gradient-to-r from-emerald-600 to-green-600 hover:from-emerald-700 hover:to-green-700 text-white shadow-md transition cursor-pointer flex items-center justify-center gap-2"
+          >
+            <span>📲</span>
+            <span>निकाल कॉपी करा (WhatsApp वर शेअर करण्यासाठी)</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="retakeQuiz()"
+            class="px-5 py-3.5 rounded-xl font-bold text-sm sm:text-base bg-slate-100 hover:bg-slate-200 text-slate-800 transition cursor-pointer"
+          >
+            🔄 पुन्हा चाचणी सोडवा
+          </button>
+        </div>
+
+        <!-- कॉपी होणाऱ्या मजकुराची झलक (Preview Box) -->
+        <div class="max-w-2xl mx-auto text-left bg-slate-50 border border-slate-200 rounded-2xl p-4">
+          <div class="text-xs font-bold text-slate-500 mb-1.5">WhatsApp वर पाठवण्यासाठी तयार संदेश:</div>
+          <pre id="sharePreviewText" class="text-xs sm:text-sm text-slate-800 whitespace-pre-wrap font-sans leading-relaxed"></pre>
+        </div>
+      </div>
+
+      <!-- सर्व २० प्रश्नांचा सविस्तर आढावा व स्पष्टीकरण -->
+      <div class="space-y-4">
+        <div class="flex items-center justify-between px-1">
+          <h3 class="text-lg sm:text-xl font-extrabold text-inkDark flex items-center gap-2">
+            <span>📝</span>
+            <span>सर्व २० प्रश्नांची अचूक उत्तरे व स्पष्टीकरण</span>
+          </h3>
+        </div>
+        <div id="reviewContainer" class="space-y-4"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- तळटीप (Footer) -->
+  <footer class="bg-white border-t border-slate-200 py-4 px-4 text-center text-xs sm:text-sm text-inkMuted mt-8">
+    <div class="max-w-4xl mx-auto">
+      इयत्ता नववी भूगोल — पाठ ७: ‘आंतरराष्ट्रीय वाररेषा’ • विद्यार्थ्यांसाठी ऑनलाइन सराव चाचणी (२० गुण)
+    </div>
+  </footer>
+
+  <!-- क्लिपबोर्ड कॉपीसाठी अदृश्य textarea (document.execCommand('copy') साठी) -->
+  <textarea id="hiddenClipboardArea" class="sr-only" aria-hidden="true"></textarea>
+
+  <script>
+    /**
+     * '७. आंतरराष्ट्रीय वाररेषा' या भूगोलाच्या पाठावर (पृष्ठ ५७, ५९, ६०, ६१) आधारित २० बहुपर्यायी प्रश्न.
+     * प्रत्येक प्रश्न १ गुणाचा आहे (एकूण २० गुण).
+     */
+    const questionsData = [
+      {
+        id: 1,
+        question: "पृथ्वीला स्वतःभोवती ३६०° परिवलन पूर्ण करण्यास किती तास लागतात?",
+        options: ["१२ तास", "२४ तास", "३६ तास", "४८ तास"],
+        correctIndex: 1,
+        explanation: "पृथ्वीला ३६०° तून स्वतःभोवती एक परिवलन पूर्ण करण्यास २४ तास लागतात (ताशी १५° रेखावृत्त)."
+      },
+      {
+        id: 2,
+        question: "आंतरराष्ट्रीय वाररेषा प्रामुख्याने कोणत्या रेखावृत्ताच्या अनुरोधाने काढली आहे?",
+        options: ["०° मूळ रेखावृत्त", "९०° पूर्व रेखावृत्त", "१८०° रेखावृत्त", "९०° पश्चिम रेखावृत्त"],
+        correctIndex: 2,
+        explanation: "आंतरराष्ट्रीय वाररेषा ही ग्रीनिचच्या अगदी विरुद्ध बाजूस असलेल्या १८०° रेखावृत्ताच्या अनुरोधाने काढली आहे."
+      },
+      {
+        id: 3,
+        question: "सन १८८४ मध्ये कोणत्या ठिकाणी आंतरराष्ट्रीय वाररेषा निश्चित करण्यात आली?",
+        options: ["लंडन", "टोकियो", "वॉशिंग्टन", "न्यूयॉर्क"],
+        correctIndex: 2,
+        explanation: "सन १८८४ मध्ये अमेरिकेतील 'वॉशिंग्टन' येथे जगातील बहुतेक राष्ट्रांच्या प्रतिनिधींनी एकत्र येऊन आंतरराष्ट्रीय वाररेषा निश्चित केली."
+      },
+      {
+        id: 4,
+        question: "कोणाच्या नेतृत्वाखाली जगातील बहुतेक राष्ट्रांच्या प्रतिनिधींनी एकत्र येऊन आंतरराष्ट्रीय वाररेषा निश्चित केली?",
+        options: ["प्रोफेसर डेव्हिडसन", "आयझॅक न्यूटन", "गॅलिलिओ", "अलेक्झांडर फ्लेमिंग"],
+        correctIndex: 0,
+        explanation: "अमेरिकन 'प्रोफेसर डेव्हिडसन' यांच्या नेतृत्वाखाली सन १८८४ मध्ये वॉशिंग्टन येथे आंतरराष्ट्रीय वाररेषा निश्चित केली गेली."
+      },
+      {
+        id: 5,
+        question: "आंतरराष्ट्रीय वाररेषा पूर्णपणे कोणत्या महासागरातून नेण्याचा प्रयत्न केला आहे?",
+        options: ["हिंदी महासागर", "अटलांटिक महासागर", "पॅसिफिक महासागर", "आर्क्टिक महासागर"],
+        correctIndex: 2,
+        explanation: "भूभागावरील वार व तारखेचा गोंधळ टाळण्यासाठी आंतरराष्ट्रीय वाररेषा पूर्णपणे 'पॅसिफिक महासागरातून' नेण्याचा प्रयत्न केला आहे."
+      },
+      {
+        id: 6,
+        question: "आंतरराष्ट्रीय वाररेषेत शेवटचा बदल कोणत्या साली केला गेला?",
+        options: ["१८८४", "१९९०", "२०११", "२०१७"],
+        correctIndex: 2,
+        explanation: "आंतरराष्ट्रीय वाररेषेत काळानुसार अनेक वेळा बदल करण्यात आले; त्यातील शेवटचा बदल '२०११' साली केला गेला."
+      },
+      {
+        id: 7,
+        question: "पाठातील तक्त्यानुसार, जगात सर्वप्रथम सन २०१७ या नवीन वर्षाचे स्वागत करणारे ठिकाण कोणते?",
+        options: ["सामोआ बेट-अपिया", "इंग्लंड-लंडन", "जपान-टोकियो", "अमेरिका-न्यूयॉर्क"],
+        correctIndex: 0,
+        explanation: "पृष्ठ ५७ वरील तक्त्यानुसार, भारतीय प्रमाणवेळेनुसार शनिवारी दुपारी १५.३० वाजता 'सामोआ बेट-अपिया' येथे सर्वप्रथम नवीन वर्षाचे स्वागत झाले."
+      },
+      {
+        id: 8,
+        question: "पाठातील तक्त्यानुसार, कोणत्या ठिकाणी सन २०१६ ला सर्वात उशिरा निरोप देण्यात आला?",
+        options: ["सिडनी", "टोकियो", "बाकेर बेट", "ऑकलंड"],
+        correctIndex: 2,
+        explanation: "तक्त्यानुसार, अमेरिकेच्या 'बाकेर बेट' येथे भारतीय प्रमाणवेळेनुसार रविवारी सायंकाळी १७.३० वाजता (सर्वात उशिरा) नवीन वर्षाचे स्वागत झाले."
+      },
+      {
+        id: 9,
+        question: "जपानकडून अमेरिकेकडे (पूर्वेकडे जाताना) आंतरराष्ट्रीय वाररेषा ओलांडून जाताना कोणता बदल करावा लागतो?",
+        options: [
+          "वार व तारीख एक दिवसाने पुढे न्यावी लागते",
+          "आहे तोच दिवस व तीच तारीख ग्राह्य धरावी लागते",
+          "दोन दिवस मागे जावे लागते",
+          "फक्त तारीख बदलते, वार तोच राहतो"
+        ],
+        correctIndex: 1,
+        explanation: "जपानकडून अमेरिकेकडे (पश्चिमेकडून पूर्वेकडे) आंतरराष्ट्रीय वाररेषा ओलांडताना आहे तोच दिवस व तीच तारीख ग्राह्य धरावी लागते."
+      },
+      {
+        id: 10,
+        question: "अमेरिकेकडून जपानकडे (पश्चिमेकडे जाताना) आंतरराष्ट्रीय वाररेषा ओलांडून जाताना कोणता बदल करावा लागतो?",
+        options: [
+          "आहे तोच दिवस व तीच तारीख ग्राह्य धरावी लागते",
+          "वार व तारीख एक दिवसाने मागे न्यावी लागते",
+          "वार व तारीख एक दिवसाने पुढे न्यावी लागते",
+          "कोणताच बदल होत नाही"
+        ],
+        correctIndex: 2,
+        explanation: "अमेरिकेकडून जपानकडे (पूर्वेकडून पश्चिमेकडे) आंतरराष्ट्रीय वाररेषा ओलांडताना वार व तारीख एक दिवसाने पुढे न्यावी लागते."
+      },
+      {
+        id: 11,
+        question: "पृथ्वीवर दिवस आंतरराष्ट्रीय वाररेषेच्या कोणत्या दिशेला सुरू होतो?",
+        options: ["पूर्वेला", "पश्चिमेला", "उत्तरेला", "दक्षिणेला"],
+        correctIndex: 1,
+        explanation: "आंतरराष्ट्रीय वाररेषेच्या अनुषंगाने पृथ्वीवर दिवस आंतरराष्ट्रीय वाररेषेच्या 'पश्चिमेला' (जपान, ऑस्ट्रेलिया बाजूला) सुरू होतो, तर पूर्वेला संपतो."
+      },
+      {
+        id: 12,
+        question: "आंतरराष्ट्रीय वाररेषा १८०° रेखावृत्तासारखी सरळ का नाही?",
+        options: [
+          "महासागरामुळे",
+          "काही बेटे व भूभाग टाळून ती पूर्णपणे पाण्यातून जावी म्हणून",
+          "उत्तर व दक्षिण ध्रुवामुळे",
+          "वाऱ्याच्या दिशेमुळे"
+        ],
+        correctIndex: 1,
+        explanation: "ती रेषा काही बेटांवरून किंवा भूभागावरून गेली असती तर तेथील एकाच देशात दोन वार व तारखांचा गोंधळ झाला असता; म्हणून बेटे व भूभाग टाळून ती वळवली आहे."
+      },
+      {
+        id: 13,
+        question: "अमेरिकेचे UA-840 हे विमान १ जानेवारी २०१७ रोजी शांघाय (चीन) येथून निघाले, तर सॅनफ्रान्सिस्को (अमेरिका) येथे पोहोचल्यावर तेथे कोणती तारीख होती?",
+        options: ["२ जानेवारी २०१७", "३१ डिसेंबर २०१६", "१ जानेवारी २०१७", "३० डिसेंबर २०१६"],
+        correctIndex: 1,
+        explanation: "चीनकडून (पश्चिमेकडून) अमेरिकेकडे (पूर्वेकडे) पॅसिफिक महासागर ओलांडून गेल्यामुळे तेथे मागील तारीख म्हणजेच '३१ डिसेंबर २०१६' होती."
+      },
+      {
+        id: 14,
+        question: "०° मूळ रेखावृत्तावर दुपारचे १२ वाजले असतील, तर त्याच वेळी ६०° पूर्व रेखावृत्तावर किती वाजले असतील?",
+        options: ["८ वाजले असतील", "१२ वाजले असतील", "१६ वाजले असतील", "२० वाजले असतील"],
+        correctIndex: 2,
+        explanation: "प्रत्येक १५° पूर्वेला वेळ १ तासाने पुढे असते. ६०° पूर्व म्हणजे ४ तास पुढे; म्हणून दुपारी १२ + ४ = १६ वाजले असतील."
+      },
+      {
+        id: 15,
+        question: "०° मूळ रेखावृत्तावर दुपारचे १२ वाजले असतील, तर त्याच वेळी ६०° पश्चिम रेखावृत्तावर किती वाजले असतील?",
+        options: ["८ वाजले असतील", "१४ वाजले असतील", "१६ वाजले असतील", "१८ वाजले असतील"],
+        correctIndex: 0,
+        explanation: "प्रत्येक १५° पश्चिमेला वेळ १ तासाने मागे असते. ६०° पश्चिम म्हणजे ४ तास मागे; म्हणून १२ - ४ = ८ वाजले असतील."
+      },
+      {
+        id: 16,
+        question: "तुम्ही आंतरराष्ट्रीय वाररेषेवरून कामचटका द्वीपकल्पावरून (उत्तर गोलार्ध) न्यूझीलंड येथे (दक्षिण गोलार्ध) प्रवास करत आहात. उत्तर गोलार्धात २२ जूनचा सोमवार असल्यास दक्षिण गोलार्धात कोणता वार व दिनांक असेल?",
+        options: ["२३ जून, मंगळवार", "२१ जून, रविवार", "२२ जून, सोमवार", "२४ जून, बुधवार"],
+        correctIndex: 2,
+        explanation: "या प्रवासात तुम्ही आंतरराष्ट्रीय वाररेषा ओलांडून पूर्व किंवा पश्चिम दिशेला जात नसून उत्तर-दक्षिण प्रवास करत आहात; त्यामुळे वार व दिनांक बदलणार नाही (२२ जून, सोमवार)."
+      },
+      {
+        id: 17,
+        question: "UA 876 हे विमान टोकियो (जपान) येथून शुक्रवार, १ एप्रिल रोजी निघाल्यास सॅनफ्रान्सिस्को (अमेरिका) येथे पोहोचताना तिकिटावर कोणता वार व तारीख दिसते?",
+        options: ["शनिवार, २ एप्रिल", "गुरुवार, ३१ मार्च", "शुक्रवार, १ एप्रिल", "बुधवार, ३० मार्च"],
+        correctIndex: 1,
+        explanation: "पृष्ठ ६१ वरील तिकिटावरून स्पष्ट होते की, जपानहून अमेरिकेकडे वाररेषा ओलांडल्यामुळे तारीख व वार मागे जाऊन 'गुरुवार, ३१ मार्च' (Thu, Mar 31) दिसते."
+      },
+      {
+        id: 18,
+        question: "शामराव गुरुवारी २५ डिसेंबर रोजी जपानकडून अमेरिकेकडे आंतरराष्ट्रीय वाररेषा ओलांडून गेल्यास अमेरिकेत कोणता वार व तारीख ग्राह्य धरावी लागेल?",
+        options: ["शुक्रवार, २६ डिसेंबर", "बुधवार, २४ डिसेंबर", "गुरुवार, २५ डिसेंबर", "शनिवार, २७ डिसेंबर"],
+        correctIndex: 2,
+        explanation: "नियमानुसार, जपानकडून अमेरिकेकडे वाररेषा ओलांडताना आहे तोच दिवस व तीच तारीख म्हणजेच 'गुरुवार, २५ डिसेंबर' ग्राह्य धरावी लागते."
+      },
+      {
+        id: 19,
+        question: "खालीलपैकी कोणत्या क्षेत्रात सुसूत्रता येण्यासाठी आंतरराष्ट्रीय वाररेषा अत्यंत उपयुक्त ठरते?",
+        options: ["आंतरराष्ट्रीय विमानसेवा", "दळणवळण सेवा", "आर्थिक व व्यापारी व्यवहार", "वरील सर्व"],
+        correctIndex: 3,
+        explanation: "आंतरराष्ट्रीय विमानसेवा, दळणवळण सेवा तसेच जागतिक आर्थिक व व्यापारी व्यवहार या सर्वांमध्ये सुसूत्रता ठेवण्यासाठी आंतरराष्ट्रीय वाररेषा उपयुक्त ठरते."
+      },
+      {
+        id: 20,
+        question: "पृथ्वी परिवलन करताना कोणत्या दिशेकडून कोणत्या दिशेकडे फिरते?",
+        options: ["पूर्वेकडून पश्चिमेकडे", "पश्चिमेकडून पूर्वेकडे", "उत्तरेकडून दक्षिणेकडे", "दक्षिणेकडून उत्तरेकडे"],
+        correctIndex: 1,
+        explanation: "पृथ्वी स्वतःभोवती परिवलन करताना 'पश्चिमेकडून पूर्वेकडे' फिरते; त्यामुळे पूर्वेकडील ठिकाणांची वेळ नेहमी पुढे असते."
+      }
+    ];
+
+    // चाचणीची सद्यस्थिती (Application State)
+    const quizState = {
+      studentName: '',
+      studentClass: '',
+      currentIndex: 0,
+      answers: {}, // { questionId: optionIndex }
+      elapsedSeconds: 0,
+      timerInterval: null,
+      isSubmitted: false
+    };
+
+    /**
+     * सुरक्षित संदेश पट्टी दाखवण्यासाठी (alert() ऐवजी वापरले जाते).
+     */
+    function showToast(message, type = 'info') {
+      const banner = document.getElementById('toastBanner');
+      if (!banner) return;
+
+      const styles = {
+        info: 'bg-sky-50 border-sky-300 text-oceanDeep',
+        warning: 'bg-amber-50 border-amber-300 text-amber-950',
+        success: 'bg-emerald-50 border-emerald-300 text-emerald-950'
+      };
+
+      banner.className = `rounded-2xl px-4 py-3 text-sm font-semibold border shadow-sm animate-slide-fade ${styles[type] || styles.info}`;
+      banner.textContent = message;
+      banner.classList.remove('hidden');
+
+      clearTimeout(banner._hideTimeout);
+      banner._hideTimeout = setTimeout(() => {
+        banner.classList.add('hidden');
+      }, 4500);
+    }
+
+    /**
+     * iframe सुरक्षित क्लिपबोर्ड कॉपी फंक्शन (document.execCommand('copy') चा वापर).
+     */
+    function copyTextToClipboard(text) {
+      const hiddenArea = document.getElementById('hiddenClipboardArea');
+      if (!hiddenArea) return false;
+
+      hiddenArea.value = text;
+      hiddenArea.classList.remove('sr-only');
+      hiddenArea.style.position = 'fixed';
+      hiddenArea.style.left = '-9999px';
+      hiddenArea.select();
+      hiddenArea.setSelectionRange(0, 99999);
+
+      let success = false;
+      try {
+        success = document.execCommand('copy');
+      } catch (err) {
+        console.error('क्लिपबोर्ड कॉपी त्रुटी:', err);
+        success = false;
+      }
+
+      hiddenArea.classList.add('sr-only');
+      hiddenArea.style.position = '';
+      hiddenArea.style.left = '';
+      return success;
+    }
+
+    /**
+     * विद्यार्थ्यांना चाचणी शेअर करण्यासाठी निमंत्रण संदेश कॉपी करणे.
+     */
+    function copyTestInviteText() {
+      const pageUrl = window.location.href && !window.location.href.startsWith('about:')
+        ? `\n🔗 लिंक: ${window.location.href}`
+        : '';
+
+      const inviteMsg =
+        `🌍 *ऑनलाइन भूगोल सराव चाचणी*\n` +
+        `📘 *पाठ ७: आंतरराष्ट्रीय वाररेषा*\n` +
+        `📝 एकूण प्रश्न: २० | एकूण गुण: २०\n\n` +
+        `सर्व विद्यार्थ्यांनी आपले नाव व इयत्ता भरून ही चाचणी सोडवावी आणि निकाल कॉपी करून ग्रुपवर पाठवावा.${pageUrl}`;
+
+      const copied = copyTextToClipboard(inviteMsg);
+      if (copied) {
+        showToast('चाचणी शेअर करण्याचा संदेश कॉपी झाला आहे! आता तुम्ही तो WhatsApp वर पेस्ट करू शकता.', 'success');
+      } else {
+        showToast('मजकूर कॉपी करता आला नाही. कृपया ब्राउझरची परवानगी तपासा.', 'warning');
+      }
+    }
+
+    /**
+     * सेकंदांचे मराठी वेळेमध्ये (मि:से) रूपांतर करणे.
+     */
+    function formatTimeMarathi(totalSeconds) {
+      const mins = Math.floor(totalSeconds / 60);
+      const secs = totalSeconds % 60;
+      const pad = (n) => String(n).padStart(2, '0');
+      return `${pad(mins)}:${pad(secs)}`;
+    }
+
+    /**
+     * टाइमर सुरू व बंद करणे.
+     */
+    function startTimer() {
+      stopTimer();
+      quizState.elapsedSeconds = 0;
+      document.getElementById('timerDisplay').textContent = '00:00';
+
+      quizState.timerInterval = setInterval(() => {
+        quizState.elapsedSeconds++;
+        const el = document.getElementById('timerDisplay');
+        if (el) {
+          el.textContent = formatTimeMarathi(quizState.elapsedSeconds);
+        }
+      }, 1000);
+    }
+
+    function stopTimer() {
+      if (quizState.timerInterval) {
+        clearInterval(quizState.timerInterval);
+        quizState.timerInterval = null;
+      }
+    }
+
+    /**
+     * विद्यार्थी नोंदणी पूर्ण झाल्यावर चाचणी सुरू करणे.
+     */
+    function startQuiz(event) {
+      event.preventDefault();
+
+      const nameInput = document.getElementById('studentNameInput');
+      const classInput = document.getElementById('studentClassInput');
+
+      const nameVal = (nameInput.value || '').trim();
+      const classVal = (classInput.value || '').trim();
+
+      if (!nameVal || !classVal) {
+        showToast('कृपया विद्यार्थ्याचे नाव आणि इयत्ता / तुकडी दोन्ही माहिती भरा.', 'warning');
+        return;
+      }
+
+      quizState.studentName = nameVal;
+      quizState.studentClass = classVal;
+      quizState.currentIndex = 0;
+      quizState.answers = {};
+      quizState.isSubmitted = false;
+
+      document.getElementById('displayStudentBadge').textContent = `👤 ${quizState.studentName} (${quizState.studentClass})`;
+      document.getElementById('startScreen').classList.add('hidden');
+      document.getElementById('resultScreen').classList.add('hidden');
+      document.getElementById('quizScreen').classList.remove('hidden');
+
+      startTimer();
+      renderCurrentQuestion();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /**
+     * पर्याय निवडल्यावर उत्तरात नोंद करणे.
+     */
+    function selectOption(questionId, optionIndex) {
+      if (quizState.isSubmitted) return;
+      quizState.answers[questionId] = optionIndex;
+      renderCurrentQuestion();
+    }
+
+    /**
+     * मागील किंवा पुढील प्रश्नावर जाणे.
+     */
+    function navigateQuestion(delta) {
+      const target = quizState.currentIndex + delta;
+      if (target >= 0 && target < questionsData.length) {
+        quizState.currentIndex = target;
+        renderCurrentQuestion();
+      }
+    }
+
+    /**
+     * पॅलेटमधून थेट एखाद्या प्रश्न क्रमांकावर जाणे.
+     */
+    function jumpToQuestion(index) {
+      if (index >= 0 && index < questionsData.length) {
+        quizState.currentIndex = index;
+        renderCurrentQuestion();
+      }
+    }
+
+    /**
+     * सध्याचा प्रश्न, प्रगती पट्टी व नेव्हिगेशन बटणे रेंडर करणे.
+     */
+    function renderCurrentQuestion() {
+      const idx = quizState.currentIndex;
+      const total = questionsData.length;
+      const q = questionsData[idx];
+      const selectedIdx = quizState.answers[q.id];
+      const optionLabels = ['अ', 'ब', 'क', 'ड'];
+
+      // प्रगती पट्टी अद्ययावत करणे
+      const answeredCount = Object.keys(quizState.answers).length;
+      const stepPercent = Math.round(((idx + 1) / total) * 100);
+
+      document.getElementById('answeredStatusBadge').textContent = `सोडवलेले: ${answeredCount} / ${total}`;
+      document.getElementById('progressLabel').textContent = `प्रश्न ${idx + 1} / ${total}`;
+      document.getElementById('progressPercentLabel').textContent = `${stepPercent}%`;
+      document.getElementById('progressBarFill').style.width = `${stepPercent}%`;
+
+      // पर्याय बटणे तयार करणे
+      const optionsHtml = q.options.map((opt, optIdx) => {
+        const isSelected = selectedIdx === optIdx;
+        const btnClass = isSelected
+          ? 'bg-sky-50 border-sky-600 text-oceanDeep ring-2 ring-sky-500/30'
+          : 'bg-white border-slate-200 hover:border-sky-400 hover:bg-sky-50/40 text-inkDark';
+
+        const circleClass = isSelected
+          ? 'bg-sky-600 text-white border-sky-600'
+          : 'bg-slate-100 text-slate-700 border-slate-300';
+
+        return `
+          <button
+            type="button"
+            onclick="selectOption(${q.id}, ${optIdx})"
+            class="option-btn w-full text-left flex items-center justify-between gap-3 p-3.5 sm:p-4 rounded-2xl border-2 ${btnClass} cursor-pointer"
+          >
+            <div class="flex items-start sm:items-center gap-3 min-w-0">
+              <span class="w-8 h-8 rounded-full border ${circleClass} flex items-center justify-center text-xs sm:text-sm font-extrabold shrink-0 mt-0.5 sm:mt-0">
+                ${optionLabels[optIdx]}
+              </span>
+              <span class="text-sm sm:text-base font-medium leading-snug break-words">${opt}</span>
+            </div>
+            ${isSelected ? '<span class="text-sky-600 font-extrabold text-base shrink-0">●</span>' : ''}
+          </button>
+        `;
+      }).join('');
+
+      document.getElementById('questionCardContainer').innerHTML = `
+        <article class="bg-white rounded-3xl p-5 sm:p-7 border border-sky-200 shadow-sm animate-slide-fade">
+          <div class="flex items-center justify-between gap-3 mb-4">
+            <span class="bg-oceanDeep text-white text-xs sm:text-sm font-bold px-3.5 py-1 rounded-full">
+              प्रश्न क्र. ${idx + 1} (१ गुण)
+            </span>
+            <span class="text-xs font-bold px-3 py-1 rounded-full ${
+              selectedIdx !== undefined
+                ? 'bg-emerald-100 text-emerald-800'
+                : 'bg-amber-100 text-amber-800'
+            }">
+              ${selectedIdx !== undefined ? '✓ उत्तर निवडले आहे' : 'उत्तर निवडणे बाकी'}
+            </span>
+          </div>
+
+          <h2 class="text-base sm:text-xl font-extrabold text-inkDark leading-relaxed mb-5">
+            ${q.question}
+          </h2>
+
+          <div class="space-y-3">
+            ${optionsHtml}
+          </div>
+        </article>
+      `;
+
+      // मागील / पुढील / सबमिट बटणांची स्थिती
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      const submitBtn = document.getElementById('submitQuizBtn');
+
+      prevBtn.disabled = idx === 0;
+      prevBtn.className = idx === 0
+        ? 'px-4 sm:px-5 py-3 rounded-xl text-sm font-bold border border-slate-200 bg-slate-100 text-slate-400 cursor-not-allowed'
+        : 'px-4 sm:px-5 py-3 rounded-xl text-sm font-bold border border-slate-300 bg-slate-50 hover:bg-slate-100 text-slate-800 transition cursor-pointer';
+
+      if (idx === total - 1) {
+        nextBtn.classList.add('hidden');
+        submitBtn.classList.remove('hidden');
+      } else {
+        nextBtn.classList.remove('hidden');
+        submitBtn.classList.add('hidden');
+      }
+
+      // १ ते २० प्रश्न क्रमांक पॅलेट रेंडर करणे
+      const paletteHtml = questionsData.map((item, i) => {
+        const isAnswered = quizState.answers[item.id] !== undefined;
+        const isCurrent = i === idx;
+
+        let pillClass = 'bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200';
+        if (isCurrent) {
+          pillClass = 'bg-oceanDeep text-white ring-2 ring-sky-400 border border-oceanDeep';
+        } else if (isAnswered) {
+          pillClass = 'bg-emerald-500 text-white border border-emerald-600';
+        }
+
+        return `
+          <button
+            type="button"
+            onclick="jumpToQuestion(${i})"
+            class="h-9 rounded-lg text-xs font-extrabold transition cursor-pointer ${pillClass}"
+            title="प्रश्न ${i + 1}"
+          >
+            ${i + 1}
+          </button>
+        `;
+      }).join('');
+
+      document.getElementById('questionPalette').innerHTML = paletteHtml;
+    }
+
+    /**
+     * चाचणी सबमिट करण्यापूर्वी सर्व २० प्रश्नांची उत्तरे दिली आहेत का ते तपासणे.
+     */
+    function attemptSubmitQuiz() {
+      const total = questionsData.length;
+      const unansweredIndices = [];
+
+      questionsData.forEach((q, idx) => {
+        if (quizState.answers[q.id] === undefined) {
+          unansweredIndices.push(idx + 1);
+        }
+      });
+
+      if (unansweredIndices.length > 0) {
+        const firstMissingIdx = unansweredIndices[0] - 1;
+        quizState.currentIndex = firstMissingIdx;
+        renderCurrentQuestion();
+        showToast(
+          `कृपया सर्व २० प्रश्नांची उत्तरे द्या! प्रश्न क्र. ${unansweredIndices.join(', ')} अद्याप सोडवणे बाकी आहेत.`,
+          'warning'
+        );
+        return;
+      }
+
+      finalizeAndShowResults();
+    }
+
+    /**
+     * गुण मोजणे, निकाल पत्रक व स्पष्टीकरणे तयार करणे.
+     */
+    function finalizeAndShowResults() {
+      quizState.isSubmitted = true;
+      stopTimer();
+
+      const total = questionsData.length;
+      let score = 0;
+
+      questionsData.forEach((q) => {
+        if (quizState.answers[q.id] === q.correctIndex) {
+          score++;
+        }
+      });
+
+      const percentage = Math.round((score / total) * 100);
+      const timeStr = formatTimeMarathi(quizState.elapsedSeconds);
+
+      // श्रेणी व प्रोत्साहनपर संदेश
+      let emoji = '🌟';
+      let gradeLabel = 'चांगला प्रयत्न (श्रेणी: ब)';
+      let encouragement = 'तुम्ही पाठ चांगला वाचला आहे. खाली दिलेली स्पष्टीकरणे पाहून अधिक सराव करा!';
+
+      if (percentage >= 90) {
+        emoji = '🏆';
+        gradeLabel = 'उत्कृष्ट कामगिरी! (श्रेणी: अ+)';
+        encouragement = 'शाब्बास! ‘आंतरराष्ट्रीय वाररेषा’ या पाठातील सर्व संकल्पना तुम्हाला अचूक समजल्या आहेत!';
+      } else if (percentage >= 75) {
+        emoji = '🎉';
+        gradeLabel = 'खूप छान! (श्रेणी: अ)';
+        encouragement = 'अभिनंदन! तुमची कामगिरी अतिशय उत्तम आहे. असेच सातत्य ठेवा!';
+      } else if (percentage >= 50) {
+        emoji = '👍';
+        gradeLabel = 'समाधानकारक! (श्रेणी: ब+)';
+        encouragement = 'चांगली सुरुवात! चुकलेल्या प्रश्नांचे स्पष्टीकरण वाचून पुन्हा सराव करा.';
+      } else {
+        emoji = '📖';
+        gradeLabel = 'अधिक सरावाची गरज (श्रेणी: क)';
+        encouragement = 'पाठ्यपुस्तकातील पाठ ७ पुन्हा काळजीपूर्वक वाचा आणि ही चाचणी पुन्हा सोडवा.';
+      }
+
+      document.getElementById('resultBadgeEmoji').textContent = emoji;
+      document.getElementById('resultGradeTitle').textContent = gradeLabel;
+      document.getElementById('resultEncouragementText').textContent = encouragement;
+      document.getElementById('resStudentName').textContent = quizState.studentName;
+      document.getElementById('resStudentClass').textContent = quizState.studentClass;
+      document.getElementById('resScoreValue').textContent = `${score} / ${total}`;
+      document.getElementById('resPercentValue').textContent = `${percentage}%`;
+      document.getElementById('resTimeTaken').textContent = timeStr;
+
+      // WhatsApp वर पाठवण्यासाठी आकर्षक निकाल संदेश तयार करणे
+      const whatsappSummary =
+        `🌍 *भूगोल ऑनलाइन चाचणी निकाल*\n` +
+        `📘 *पाठ ७: आंतरराष्ट्रीय वाररेषा*\n` +
+        `━━━━━━━━━━━━━━━━━━━━\n` +
+        `👤 *विद्यार्थ्याचे नाव:* ${quizState.studentName}\n` +
+        `🏫 *इयत्ता / तुकडी:* ${quizState.studentClass}\n` +
+        `✅ *मिळालेले गुण:* ${score} / ${total} (${percentage}%)\n` +
+        `🏅 *शेरा:* ${gradeLabel}\n` +
+        `⏱️ *लागलेला वेळ:* ${timeStr}\n` +
+        `━━━━━━━━━━━━━━━━━━━━`;
+
+      document.getElementById('sharePreviewText').textContent = whatsappSummary;
+
+      // सर्व २० प्रश्नांचा सविस्तर आढावा रेंडर करणे
+      const optionLabels = ['अ', 'ब', 'क', 'ड'];
+      const reviewHtml = questionsData.map((q, idx) => {
+        const userAns = quizState.answers[q.id];
+        const isCorrect = userAns === q.correctIndex;
+
+        const borderTone = isCorrect ? 'border-emerald-300' : 'border-rose-300';
+        const statusChip = isCorrect
+          ? '<span class="bg-emerald-100 text-emerald-800 text-xs font-extrabold px-3 py-1 rounded-full">✓ बरोबर (१ गुण)</span>'
+          : '<span class="bg-rose-100 text-rose-800 text-xs font-extrabold px-3 py-1 rounded-full">✕ चूक (० गुण)</span>';
+
+        return `
+          <article class="bg-white rounded-2xl p-5 border-2 ${borderTone} shadow-xs space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-extrabold text-oceanDeep bg-sky-100 px-3 py-1 rounded-full">
+                प्रश्न ${idx + 1}
+              </span>
+              ${statusChip}
+            </div>
+
+            <h4 class="text-sm sm:text-base font-bold text-inkDark leading-snug">
+              ${q.question}
+            </h4>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm">
+              <div class="p-3 rounded-xl border ${
+                isCorrect
+                  ? 'bg-emerald-50 border-emerald-300 text-emerald-950'
+                  : 'bg-rose-50 border-rose-300 text-rose-950'
+              }">
+                <span class="font-bold">तुमचे उत्तर: </span>
+                <span>(${optionLabels[userAns]}) ${q.options[userAns]}</span>
+              </div>
+
+              <div class="p-3 rounded-xl border bg-emerald-50/80 border-emerald-300 text-emerald-950">
+                <span class="font-bold">अचूक उत्तर: </span>
+                <span>(${optionLabels[q.correctIndex]}) ${q.options[q.correctIndex]}</span>
+              </div>
+            </div>
+
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs sm:text-sm text-slate-700 leading-relaxed">
+              <span class="font-bold text-oceanDeep">💡 स्पष्टीकरण: </span>${q.explanation}
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      document.getElementById('reviewContainer').innerHTML = reviewHtml;
+
+      document.getElementById('quizScreen').classList.add('hidden');
+      document.getElementById('resultScreen').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      showToast('चाचणी यशस्वीरित्या सबमिट झाली! तुमचा निकाल खाली पाहू शकता.', 'success');
+    }
+
+    /**
+     * WhatsApp वर शेअर करण्यासाठी निकाल कॉपी करणे.
+     */
+    function copyWhatsAppResult() {
+      const summaryText = document.getElementById('sharePreviewText').textContent || '';
+      const copied = copyTextToClipboard(summaryText);
+
+      if (copied) {
+        showToast('तुमचा निकाल कॉपी झाला आहे! आता WhatsApp उघडून शिक्षकांना किंवा ग्रुपवर पेस्ट (Paste) करा.', 'success');
+      } else {
+        showToast('निकाल कॉपी करता आला नाही. कृपया वरील बॉक्समधील मजकूर निवडून कॉपी करा.', 'warning');
+      }
+    }
+
+    /**
+     * पुन्हा चाचणी सोडवण्यासाठी सुरुवातीच्या स्क्रीनवर नेणे.
+     */
+    function retakeQuiz() {
+      stopTimer();
+      quizState.currentIndex = 0;
+      quizState.answers = {};
+      quizState.isSubmitted = false;
+      quizState.elapsedSeconds = 0;
+
+      document.getElementById('resultScreen').classList.add('hidden');
+      document.getElementById('quizScreen').classList.add('hidden');
+      document.getElementById('startScreen').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>
+```
